@@ -14,8 +14,10 @@
     const data = await res.json();
 
     if (data.title && data.description) {
-      document.getElementById("article-meta_title")?.value = data.title;
-      document.getElementById("article-meta_description")?.value = data.description;
+      const titleInput = document.getElementById("article-meta_title");
+      const descTextarea = document.getElementById("article-meta_description");
+      if (titleInput) titleInput.value = data.title;
+      if (descTextarea) descTextarea.value = data.description;
 
       const keywordDiv = document.querySelector(".multiple-input-anchor-column-value.col.min-w-0");
       const keywordInput = document.getElementById("article-meta_keywords_tag");
